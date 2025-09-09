@@ -1,0 +1,148 @@
+/* ======= Variables y temas ======= */
+:root{
+    --bg: #0b1016;
+    --bg-2: #0e141b;
+    --card:#0f1720;
+    --text:#e6eef7;
+    --muted:#8aa0b8;
+    --primary:#2f89ff;
+    --accent:#5fb769;
+    --border: #1e2a36;
+    --shadow: 0 8px 24px rgba(0,0,0,.35);
+    --radius: 16px;
+    --focus: 0 0 0 3px rgba(47,137,255,.35);
+}
+
+html[data-theme="light"]{
+    --bg:#f6f8fb;
+    --bg-2:#eef3f9;
+    --card:#ffffff;
+    --text:#0f1720;
+    --muted:#4a5c72;
+    --primary:#2f6bff;
+    --accent:#2ab36d;
+    --border:#e6ebf2;
+    --shadow: 0 8px 20px rgba(15,23,32,.08);
+}
+
+/* ======= Base ======= */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial;
+    color:var(--text);
+    background:
+        radial-gradient(1200px 600px at -10% 0%, var(--bg-2) 0 50%, transparent 60%) ,
+        radial-gradient(1000px 500px at 110% 20%, var(--bg-2) 0 50%, transparent 60%),
+        var(--bg);
+    letter-spacing:.2px;
+}
+
+.site-header, .site-footer{
+    max-width:1100px;
+    margin:0 auto;
+    padding:18px 20px;
+    display:flex; align-items:center; justify-content:space-between;
+}
+.site-header h1{margin:0; font-weight:800; letter-spacing:.3px}
+.site-header h1 span{color:var(--primary)}
+.site-footer{ opacity:.7; font-size:.9rem; }
+
+.container{
+    max-width:1100px;
+    margin:8px auto 40px;
+    padding:0 20px;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:24px;
+}
+@media (max-width:960px){
+    .container{ grid-template-columns: 1fr; }
+}
+
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    overflow:hidden;
+}
+.card-header{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:14px 16px;
+    border-bottom:1px solid var(--border);
+}
+.card h2{margin:0; font-size:1.1rem}
+
+.icon-btn{
+    background:transparent; border:1px solid var(--border);
+    color:var(--text); border-radius:12px; padding:8px 10px; cursor:pointer;
+}
+.icon-btn:hover{background:rgba(255,255,255,.06)}
+.icon-btn:focus-visible{outline:none; box-shadow:var(--focus)}
+
+/* ======= Calculadora ======= */
+.calc .display{
+    padding:16px;
+    min-height:96px;
+    display:flex; flex-direction:column; gap:6px;
+}
+.exp{ font-size:1rem; color:var(--muted); overflow:auto; white-space:nowrap }
+.res{ font-size:2rem; font-weight:700; text-align:right }
+
+.keys{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap:8px; padding:12px;
+}
+.keys button{
+    padding:14px 0;
+    font-size:1.05rem;
+    border-radius:12px;
+    border:1px solid var(--border);
+    background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(0,0,0,.04));
+    color:var(--text);
+    cursor:pointer;
+}
+.keys button:hover{ filter:brightness(1.05) }
+.keys button:active{ transform:translateY(1px) }
+.keys .accent{ color:#fff; background:linear-gradient(180deg, var(--primary), #1d54d9); border:0 }
+.keys .muted{ color:var(--muted) }
+.keys .zero{ grid-column: span 2; }
+.keys .equals{
+    grid-column: span 4;
+    padding:16px 0; font-weight:700;
+    background:linear-gradient(180deg, var(--accent), #139d60);
+    color:#07130d; border:0;
+}
+
+/* ======= Conversor ======= */
+.conv .conv-body{ padding:16px; }
+.tabs{ display:flex; gap:8px; padding:12px 12px 0 }
+.tab{
+    border:1px solid var(--border); background:transparent; color:var(--text);
+    padding:8px 12px; border-radius:999px; cursor:pointer; font-size:.95rem;
+}
+.tab.active{ background:var(--primary); color:#fff; border-color:transparent }
+
+.row{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-top:12px }
+.field{ display:flex; flex-direction:column; gap:6px }
+label{ font-size:.9rem; color:var(--muted) }
+input, select{
+    width:100%; padding:12px 12px; border-radius:12px;
+    border:1px solid var(--border); background:transparent; color:var(--text);
+}
+input:focus, select:focus{ outline:none; box-shadow:var(--focus) }
+
+.swap-row{ 
+    place-items:center; 
+}
+.hint{ 
+    color:var(--muted); 
+    font-size:.9rem; 
+    padding:10px 10px 
+}
+
+/* Accesibilidad focus en botones dentro de tarjetas */
+button:focus-visible{ outline:none; box-shadow:var(--focus) }

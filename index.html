@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calc & Convert</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <header class="site-header">
+        <h1>Calc <span>&</span> Convert</h1>
+        <button id="themeToggle" class="icon-btn" aria-label="Cambiar tema" title="Cambiar tema">🌙</button>
+    </header>
+
+    <main class="container">
+        <!-- CALCULADORA -->
+        <section class="card calc" aria-labelledby="calc-title">
+        <div class="card-header">
+            <h2 id="calc-title">Calculadora</h2>
+            <button id="copyBtn" class="icon-btn" title="Copiar resultado" aria-label="Copiar resultado">📋</button>
+        </div>
+
+        <div class="display" aria-live="polite">
+            <div id="exp" class="exp">0</div>
+            <div id="res" class="res">0</div>
+        </div>
+
+        <div class="keys" role="group" aria-label="Teclado de calculadora">
+            <button data-act="ac" class="muted">AC</button>
+            <button data-act="del" class="muted">DEL</button>
+            <button data-val="(">(</button>
+            <button data-val=")" )> )</button>
+
+            <button data-val="7">7</button>
+            <button data-val="8">8</button>
+            <button data-val="9">9</button>
+            <button data-val="÷" class="accent">÷</button>
+
+            <button data-val="4">4</button>
+            <button data-val="5">5</button>
+            <button data-val="6">6</button>
+            <button data-val="×" class="accent">×</button>
+
+            <button data-val="1">1</button>
+            <button data-val="2">2</button>
+            <button data-val="3">3</button>
+            <button data-val="-" class="accent">−</button>
+
+            <button data-val="0" class="zero">0</button>
+            <button data-val=".">.</button>
+            <button data-val="+" class="accent">+</button>
+
+            <button data-val="%" class="muted">%</button>
+            <button data-act="eq" class="equals">=</button>
+        </div>
+        <p class="hint">Sugerencia: también puedes escribir con el teclado (Enter =, Backspace = borrar)</p>
+        </section>
+
+        <!-- CONVERSOR -->
+        <section class="card conv" aria-labelledby="conv-title">
+        <div class="card-header">
+            <h2 id="conv-title">Conversor</h2>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Tipo de conversión">
+            <button class="tab active" data-tab="longitud" role="tab" aria-selected="true">Longitud</button>
+            <button class="tab" data-tab="peso" role="tab">Peso</button>
+            <button class="tab" data-tab="temperatura" role="tab">Temperatura</button>
+            <button class="tab" data-tab="moneda" role="tab">Moneda</button>
+        </div>
+
+        <div class="conv-body">
+            <div class="row">
+            <div class="field">
+                <label for="fromValue">De</label>
+                <input id="fromValue" type="number" inputmode="decimal" value="1" />
+            </div>
+            <div class="field">
+                <label for="fromUnit">Unidad</label>
+                <select id="fromUnit"></select>
+            </div>
+            </div>
+
+            <div class="row swap-row">
+            <button id="swapBtn" class="icon-btn" aria-label="Intercambiar">⇅</button>
+            </div>
+
+            <div class="row">
+            <div class="field">
+                <label for="toValue">A</label>
+                <input id="toValue" type="text" readonly />
+            </div>
+            <div class="field">
+                <label for="toUnit">Unidad</label>
+                <select id="toUnit"></select>
+            </div>
+            </div>
+
+            <p class="hint" id="rateHint" hidden>Las tasas de cambio son de ejemplo (edítalas en <code>app.js</code>).</p>
+        </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Hecho con ❤️ en HTML · CSS · JS
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
